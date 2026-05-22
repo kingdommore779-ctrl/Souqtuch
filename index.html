@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوق تك | SouqTech - المتجر المتكامل والآمن</title>
+
+<style>
+/* [تصميم CSS]: ألوان مهدئة ومريحة للعين لإطالة بقاء الزوار */
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+margin: 0;
+padding: 0;
+background-color: #f0f4f8;
+color: #102a43;
+}
+
+header {
+background-color: #102a43;
+color: white;
+padding: 15px 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+position: sticky;
+top: 0;
+z-index: 100;
+}
+
+.logo {
+font-size: 24px;
+font-weight: bold;
+color: #199473;
+}
+
+.cart-status {
+background-color: #ef4e4e;
+padding: 8px 15px;
+border-radius: 20px;
+font-size: 14px;
+}
+
+.timer-banner {
+background-color: #bcccdc;
+color: #102a43;
+text-align: center;
+padding: 10px;
+font-weight: bold;
+}
+
+#timer {
+color: #d32f2f;
+}
+
+/* [مساحة الإعلانات المخصصة لجني الأرباح برمجياً] */
+.ad-container {
+background-color: #ffffff;
+color: #486581;
+text-align: center;
+padding: 15px;
+margin: 20px auto;
+max-width: 1200px;
+border-radius: 8px;
+border: 2px dashed #627d98;
+}
+
+/* [حقل البحث الآمن] */
+.search-section {
+text-align: center;
+margin: 20px 0;
+}
+
+.search-input {
+padding: 10px;
+width: 300px;
+border-radius: 5px;
+border: 1px solid #627d98;
+font-size: 16px;
+}
+
+#search-result-output {
+font-weight: bold;
+color: #199473;
+margin-top: 10px;
+}
+
+/* [قسم الفاتورة وبوابة خيارات الدفع] */
+.checkout-section {
+background-color: #ffffff;
+padding: 20px;
+margin: 20px auto;
+max-width: 500px;
+border-radius: 8px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+text-align: center;
+border: 1px solid #bcccdc;
+}
+
+.payment-methods {
+margin: 15px 0;
+display: flex;
+justify-content: center;
+gap: 10px;
+}
+
+.payment-methods select {
+padding: 8px;
+border-radius: 5px;
+border: 1px solid #627d98;
+font-size: 14px;
+background-color: white;
+width: 80%;
+}
+
+.checkout-btn {
+background-color: #102a43;
+color: white;
+border: none;
+padding: 12px 30px;
+border-radius: 6px;
+cursor: pointer;
+font-size: 18px;
+font-weight: bold;
+width: 100%;
+}
+
+/* [معرض المنتجات] */
+.products-container {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 25px;
+padding: 20px;
+}
+
+.product-card {
+background-color: white;
+border-radius: 12px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+width: 280px;
+padding: 20px;
+text-align: center;
+}
+
+.product-title {
+font-size: 18px;
+margin: 15px 0 10px 0;
+}
+
+.product-price {
+color: #243b53;
+font-size: 20px;
+font-weight: bold;
+margin-bottom: 15px;
+}
+
+.add-to-cart-btn {
+background-color: #199473;
+color: white;
+border: none;
+padding: 12px 20px;
+border-radius: 6px;
+cursor: pointer;
+width: 100%;
+}
+
+/* [لوحة تحكم الإدارة لمراقبة الأرباح] */
+.admin-dashboard {
+background-color: #102a43;
+color: white;
+padding: 25px;
+margin: 40px auto;
+max-width: 600px;
+border-radius: 12px;
+text-align: center;
+}
+
+.earnings-box {
+font-size: 32px;
+color: #199473;
+font-weight: bold;
+margin: 15px 0;
+}
+</style>
+</head>
+<body>
+
+<!-- شريط الموقع العلوي -->
+<header>
+<div class="logo">سوق تك | SouqTech ✨</div>
+<div class="cart-status">السلة: <span id="cart-count">0</span> منتجات</div>
+</header>
+
+<!-- عداد الوقت التفاعلي -->
+<div class="timer-banner">
+🔥 ينتهي الخصم الحصري الخاص بك خلال: <span id="timer">10:00</span> دقائق!
+</div>
+
+<!-- مساحة الإعلانات -->
+<div class="ad-container">
+<p>📊 [مساحة إعلانية نشطة لتوليد الأرباح]</p>
+<small id="ad-status">يتم احتساب أرباح الظهور برمجياً بناءً على مدة بقاء الزائر...</small>
+</div>
+
+<!-- حقل البحث الآمن ضد الاختراق -->
+<div class="search-section">
+<input type="text" id="user-search" class="search-input" placeholder="ابحث عن منتج بأمان هنا..." oninput="secureSearch()">
+<div id="search-result-output"></div>
+</div>
+
+<!-- قسم الفاتورة الرقمية واختيار طريقة وعملة الدفع المتاحة برمجياً -->
+<div class="checkout-section">
+<h3>🛒 الفاتورة الرقمية وبوابة الدفع</h3>
+<p>المنتجات المختارة: <span id="checkout-qty">0</span></p>
+<p>المبلغ الإجمالي المطلوب: <span id="checkout-total">0</span> دينار</p>
+
+<!-- قائمة برمجية تتيح للعميل اختيار طريقة الدفع المناسبة له -->
+<div class="payment-methods">
+<select id="payment-choice">
+<option value="card">💳 الدفع عبر البطاقة البنكية الدولية (Visa / Mastercard)</option>
+<option value="crypto">🪙 الدفع عبر العملات الرقمية المشفرة (USDT / BTC)</option>
+<option value="local">💵 الدفع عند الاستلام / عبر الحلول المحلية</option>
+</select>
+</div>
+
+<button class="checkout-btn" onclick="processSecurePayment()">💳 إتمام عملية الشراء المشفرة</button>
+</div>
+
+<!-- معرض عرض المنتجات المفلترة -->
+<main class="products-container" id="products-display">
+<!-- المنتجات الآمنة تظهر هنا تلقائياً -->
+</main>
+
+<!-- لوحة تحكم صاحب الموقع لمراقبة الأرباح المستلمة -->
+<section class="admin-dashboard">
+<h2>📊 لوحة تحكم الأرباح (خاصة بصاحب الموقع)</h2>
+<p>إجمالي الأرباح المتراكمة في ذاكرة الكود الحالية:</p>
+<div class="earnings-box"><span id="admin-earnings">0</span> دينار</div>
+</section>
+
+<!-- [قسم JavaScript]: يحتوي على منطق الفلترة، الحماية، وحساب الفواتير والخيار المختار -->
+<script>
+// 1. نظام الفلترة والأمان للمنتجات المحرمة (قائمة الحظر)
+const bannedWords = ["خمر", "مشروبات كحولية", "إباحي"];
+
+const allProducts = [
+{ id: 1, title: "سماعة لاسلكية ذكية", price: 4500 },
+{ id: 2, title: "ساعة يد رقمية مقاومة للماء", price: 7500 },
+{ id: 3, title: "مشروبات كحولية فاخرة", price: 9000 }, // سيتم حجبه تلقائياً
+{ id: 4, title: "شاحن سريع متنقل", price: 3000 }
+];
+
+let cart = [];
+let totalEarnings = 0;
+
+function displaySafeProducts() {
+const container = document.getElementById('products-display');
+container.innerHTML = "";
+
+allProducts.forEach(product => {
+let isBanned = bannedWords.some(word => product.title.includes(word));
+
+if (!isBanned) {
+const card = document.createElement('div');
+card.className = 'product-card';
+card.innerHTML = `
+<h3 class="product-title">${product.title}</h3>
+<div class="product-price">${product.price} دينار</div>
+<button class="add-to-cart-btn" onclick="addToCart(${product.id}, ${product.price})">إضافة إلى السلة</button>
+`;
+container.appendChild(card);
+}
+});
+}
+displaySafeProducts();
+
+// 2. الحماية من الاختراق (تطهير المدخلات)
+function secureSearch() {
+const inputField = document.getElementById('user-search').value;
+const outputDiv = document.getElementById('search-result-output');
+outputDiv.textContent = "نتائج البحث الآمن عن: " + inputField;
+}
+
+// 3. إضافة المنتجات وحساب الفاتورة
+function addToCart(id, price) {
+cart.push({ id: id, price: price });
+document.getElementById('cart-count').innerText = cart.length;
+document.getElementById('checkout-qty').innerText = cart.length;
+
+let total = cart.reduce((sum, item) => sum + item.price, 0);
+document.getElementById('checkout-total').innerText = total;
+}
+
+// 4. معالجة الدفع بناءً على خيار العميل وتحديث أرباح الإدارة
+function processSecurePayment() {
+if(cart.length === 0) {
+alert("السلة فارغة! الرجاء اختيار منتج أولاً.");
+return;
+}
+
+const selectedMethod = document.getElementById('payment-choice').value;
+let total = cart.reduce((sum, item) => sum + item.price, 0);
+
+alert(`🔒 جاري الاتصال المشفر بالبوابة لمعالجة الدفع عبر خيار: [${selectedMethod}]...`);
+
+setTimeout(function() {
+alert("✅ اكتملت عملية الدفع بنجاح وتحويل القيمة الرقمية للمتجر!");
+
+// برمجياً: إضافة 10% كربح صافي لصاحب الموقع في لوحة التحكم
+totalEarnings += (total * 0.10);
+document.getElementById('admin-earnings').innerText = totalEarnings;
+
+// إعادة تعيين السلة
+cart = [];
+document.getElementById('cart-count').innerText = 0;
+document.getElementById('checkout-qty').innerText = 0;
+document.getElementById('checkout-total').innerText = 0;
+}, 2000);
+}
+
+// 5. العداد التنازلي ومحاكاة أرباح الإعلانات تلقائياً من بقاء الزائر
+let startingMinutes = 10;
+let time = startingMinutes * 60;
+setInterval(function() {
+let minutes = Math.floor(time / 60);
+let seconds = time % 60;
+seconds = seconds < 10 ? '0' + seconds : seconds;
+minutes = minutes < 10 ? '0' + minutes : minutes;
+document.getElementById('timer').innerText = `${minutes}:${seconds}`;
+if(time > 0) time--;
+}, 1000);
+
+let secondsViewed = 0;
+setInterval(function() {
+secondsViewed += 5;
+totalEarnings += 15; // زيادة الأرباح المتراكمة برمجياً من الإعلانات
+document.getElementById('admin-earnings').innerText = totalEarnings;
+document.getElementById('ad-status').innerText = `مدة بقاء المستخدم الحالية لتوليد الأرباح: ${secondsViewed} ثوانٍ.`;
+}, 5000);
+</script>
+</body>
+</html>
